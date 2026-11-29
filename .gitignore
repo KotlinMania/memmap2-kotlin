@@ -75,7 +75,7 @@ local.properties
 # npm install output; JS dependencies come from yarn via the Kotlin Gradle plugin
 node_modules/
 package-lock.json
-!src/js/node-ffi/dist/package-lock.json
+!src/js/node-memmap2/dist/package-lock.json
 !**/native/node-*/package-lock.json
 !**/src/js/node-*/**/package-lock.json
 

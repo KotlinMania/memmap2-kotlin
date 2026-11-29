@@ -1,21 +1,25 @@
 #if canImport(Testing)
 import Testing
-import Template
+import Memmap2
 
-@Suite("Template Swift Export Tests")
-struct TemplateExportTests {
-    @Test("Template swift module imported cleanly")
+@Suite("Memmap2 Module Smoke Tests")
+struct Memmap2ModuleSmokeTests {
+    @Test("Memmap2 swift module imported cleanly")
     func testSwiftModuleLoads() throws {
-        #expect(Bool(true), "Template swift module imported cleanly")
+        let empty = Mmap()
+        #expect(empty.isEmpty())
+        empty.close()
     }
 }
 #elseif canImport(XCTest)
 import XCTest
-import Template
+import Memmap2
 
-final class TemplateExportTests: XCTestCase {
+final class Memmap2ModuleSmokeTests: XCTestCase {
     func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Template swift module imported cleanly")
+        let empty = Mmap()
+        XCTAssertTrue(empty.isEmpty())
+        empty.close()
     }
 }
 #endif

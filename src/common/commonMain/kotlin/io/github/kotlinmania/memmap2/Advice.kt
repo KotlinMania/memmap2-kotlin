@@ -1,11 +1,13 @@
 // port-lint: source advice.rs
 package io.github.kotlinmania.memmap2
 
+import io.github.kotlinmania.memmap2.unix.unixHostKind
+
 /**
- * Values supported by advise functions.
+ * Values supported by [Mmap.advise], [MmapMut.advise], and [MmapRaw.advise].
  */
-enum class Advice(
-    val value: Int,
+public enum class Advice(
+    public val value: Int,
 ) {
     /**
      * No special treatment. This is the default.
@@ -28,71 +30,71 @@ enum class Advice(
     WillNeed(3),
 
     /**
-     * Do not make the pages in this range available to the child after a fork.
+     * Linux only: do not make the pages in this range available to the child after a fork.
      */
     DontFork(10),
 
     /**
-     * Undo the effect of DontFork, restoring the default behavior.
+     * Linux only: undo the effect of [DontFork], restoring default inheritance across fork.
      */
     DoFork(11),
 
     /**
-     * Enable Kernel Samepage Merging for the pages in the range.
+     * Linux only: enable Kernel Samepage Merging for the pages in the range.
      */
     Mergeable(12),
 
     /**
-     * Undo the effect of an earlier Mergeable operation.
+     * Linux only: undo the effect of an earlier [Mergeable] operation.
      */
     Unmergeable(13),
 
     /**
-     * Enable Transparent Huge Pages for pages in the range.
+     * Linux only: enable Transparent Huge Pages for pages in the range.
      */
     HugePage(14),
 
     /**
-     * Ensures that memory in the address range will not be backed by transparent hugepages.
+     * Linux only: ensure memory in the address range is not backed by transparent hugepages.
      */
     NoHugePage(15),
 
     /**
-     * Exclude from a core dump those pages in the range.
+     * Linux only: exclude pages in the range from a core dump.
      */
     DontDump(16),
 
     /**
-     * Undo the effect of an earlier DontDump.
+     * Linux only: undo the effect of an earlier [DontDump].
      */
     DoDump(17),
 
     /**
-     * Poison the pages in the range and handle subsequent references like corruption.
+     * Linux only: poison the pages in the range and handle subsequent references like corruption.
      */
     HwPoison(100),
 
     /**
-     * Populate page tables readable, faulting in all pages in the range.
+     * Linux only: populate page tables readable, faulting in all pages in the range.
      */
     PopulateRead(22),
 
     /**
-     * Populate page tables writable, faulting in all pages in the range.
+     * Linux only: populate page tables writable, faulting in all pages in the range.
      */
     PopulateWrite(23),
 
     /**
-     * Darwin only: indicates that the application would like the wired pages zeroed out.
+     * Darwin only: request wired pages in this range be zeroed out when deallocated without unwiring.
      */
     ZeroWiredPages(6),
 }
 
 /**
- * Values supported by unchecked advise functions.
+ * Values supported by [Mmap.uncheckedAdvise], [MmapMut.uncheckedAdvise], and [MmapRaw.uncheckedAdvise].
  */
-enum class UncheckedAdvice(
-    val value: Int,
+public enum class UncheckedAdvice(
+    public val value: Int,
 ) {
     /**
      * Do not expect access in the near future.
@@ -100,22 +102,22 @@ enum class UncheckedAdvice(
     DontNeed(4),
 
     /**
-     * The application no longer requires the pages in the range.
+     * The application no longer requires the pages in the range (Darwin code 5, Linux code 8).
      */
-    Free(8),
+    Free(if (unixHostKind() == 2) 5 else 8),
 
     /**
-     * Free up a given range of pages and its associated backing store.
+     * Linux only: free up a given range of pages and its associated backing store.
      */
     Remove(9),
 
     /**
-     * Darwin only: behaves like Free, but the freed pages are accounted for in process RSS.
+     * Darwin only: behaves like [Free], while accounting freed pages in process RSS.
      */
     FreeReusable(7),
 
     /**
-     * Darwin only: marks a memory region previously freed as non-reusable.
+     * Darwin only: marks a memory region previously freed by [FreeReusable] as non-reusable.
      */
     FreeReuse(8),
 }

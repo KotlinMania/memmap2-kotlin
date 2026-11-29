@@ -1,0 +1,5 @@
+package = io.github.kotlinmania.memmap2.unix.cinterop
+headers = unix_wrapper.h
+headerFilter = unix_wrapper.h
+compilerOpts = -Isrc/native/interop/cinterop
+staticLibraries = unix_wrapper.a

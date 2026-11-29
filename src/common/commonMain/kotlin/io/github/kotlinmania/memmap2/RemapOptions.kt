@@ -1,30 +1,44 @@
 package io.github.kotlinmania.memmap2
 
 /**
- * Options for remapping a memory mapped buffer.
+ * Options for [Mmap.remap], [MmapMut.remap], and [MmapRaw.remap].
  */
-class RemapOptions(
+public class RemapOptions(
     private var mayMoveValue: Boolean = false,
 ) {
     /**
-     * If the mapping cannot be resized in place, move it.
+     * Controls whether the memory map can be moved if it cannot be resized in place.
      */
-    fun mayMove(mayMove: Boolean = true): RemapOptions {
+    public fun mayMove(mayMove: Boolean = true): RemapOptions {
         mayMoveValue = mayMove
         return this
     }
 
+    public fun isMayMove(): Boolean = mayMoveValue
+
+    public fun clone(): RemapOptions = RemapOptions(mayMoveValue = mayMoveValue)
+
     internal fun intoFlags(): Int =
         if (mayMoveValue) {
-            1 // MREMAP_MAYMOVE
+            1
         } else {
             0
         }
 
-    companion object {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is RemapOptions) return false
+        return mayMoveValue == other.mayMoveValue
+    }
+
+    override fun hashCode(): Int = mayMoveValue.hashCode()
+
+    override fun toString(): String = "RemapOptions(mayMove=$mayMoveValue)"
+
+    public companion object {
         /**
-         * Creates a new set of remap options.
+         * Creates a new set of options for resizing a memory map.
          */
-        fun new(): RemapOptions = RemapOptions()
+        public fun new(): RemapOptions = RemapOptions()
     }
 }
