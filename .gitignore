@@ -76,6 +76,18 @@ local.properties
 node_modules/
 package-lock.json
 !src/js/node-ffi/dist/package-lock.json
+!**/native/node-*/package-lock.json
+!**/src/js/node-*/**/package-lock.json
+
+# Sensitive credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+credentials*.json
 
 # Java build helpers are source; buildSrc/build remains generated output.
 !buildSrc/
@@ -93,5 +105,3 @@ direct-translation/
 **/src/native/interop/cinterop/*.a
 **/.android-sdk/
 **/.build/
-!**/native/node-*/package-lock.json
-!**/src/js/node-*/**/package-lock.json
