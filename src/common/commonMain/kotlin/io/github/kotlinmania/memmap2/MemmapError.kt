@@ -45,10 +45,6 @@ public class MemmapError internal constructor(
     public val message: String,
     public val rawOsError: Int? = null,
 ) {
-    public fun kind(): ErrorKind = kind
-
-    public fun rawOsError(): Int? = rawOsError
-
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is MemmapError) return false
