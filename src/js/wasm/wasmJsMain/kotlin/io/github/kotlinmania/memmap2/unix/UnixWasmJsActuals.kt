@@ -21,6 +21,9 @@ import io.github.kotlinmania.rustlang.core.ptr.MutPtr
 )
 private external fun initUnixNapiAddon(): Boolean
 
+@JsFun("() => typeof globalThis !== 'undefined' && globalThis.kmCoreNapiV2 != null")
+private external fun wasmIsKmCoreNapiActive(): Boolean
+
 private val unixNapiAvailable: Boolean = initUnixNapiAddon()
 
 @JsFun("() => globalThis.__km_napi_memmap2.memmap2UnixHostKind()")
@@ -108,7 +111,8 @@ private external fun wasmMemmap2UnixSetFileLen(
     p1: String,
 ): Int
 
-internal actual fun unixHostKind(): Int = if (unixNapiAvailable) wasmMemmap2UnixHostKind() else 0
+internal actual fun unixHostKind(): Int =
+    if (unixNapiAvailable && wasmIsKmCoreNapiActive()) wasmMemmap2UnixHostKind() else 0
 
 internal actual fun unixLastErrno(): Int = if (unixNapiAvailable) wasmMemmap2UnixLastErrno() else 38
 

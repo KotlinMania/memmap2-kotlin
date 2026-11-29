@@ -21,8 +21,11 @@ private val unixNapiAddon: dynamic =
             "})()",
     )
 
+private fun isKmCoreNapiActive(): Boolean =
+    js("Boolean(typeof globalThis !== 'undefined' && globalThis.kmCoreNapiV2 != null)") as Boolean
+
 internal actual fun unixHostKind(): Int =
-    if (unixNapiAddon != null) (unixNapiAddon.memmap2UnixHostKind() as Int) else 0
+    if (unixNapiAddon != null && isKmCoreNapiActive()) (unixNapiAddon.memmap2UnixHostKind() as Int) else 0
 
 internal actual fun unixLastErrno(): Int =
     if (unixNapiAddon != null) (unixNapiAddon.memmap2UnixLastErrno() as Int) else 38
