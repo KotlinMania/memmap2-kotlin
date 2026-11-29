@@ -48,6 +48,7 @@ style:
   UnusedPrivateProperty: { active: false }
   RedundantVisibilityModifier: { active: false }
   AbstractClassCanBeInterface: { active: false }
+  AbstractClassCanBeConcreteClass: { active: false }
 
 complexity:
   active: true
@@ -79,7 +80,7 @@ naming:
   active: true
   TopLevelPropertyNaming: { active: false }
   FunctionNaming: { active: false }
-  ClassNaming: { active: true, classPattern: '[A-Z][A-Za-z0-9_]*' }
+  ClassNaming: { active: true }
   EnumNaming: { active: true }
   VariableNaming: { active: false }
   ConstructorParameterNaming: { active: false }

@@ -1,0 +1,5 @@
+package = io.github.kotlinmania.memmap2.windows.cinterop
+headers = windows_wrapper.h
+headerFilter = windows_wrapper.h
+compilerOpts = -Isrc/native/interop/cinterop
+staticLibraries = windows_wrapper.a
